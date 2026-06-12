@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laser Ginecológico: tudo que você precisa saber | Blog · Dra. Trícia Tabuse</title>
+<meta name="description" content="O laser ginecológico é uma das inovações mais significativas da ginecologia moderna. Descubra como funciona, para quem é indicado e quais benefícios oferece.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rosa-principal: #E8C5C1;
+  --rosa-escuro: #C9948E;
+  --rosa-claro: #F5E8E6;
+  --off-white: #FAF8F6;
+  --nude: #EDE0D9;
+  --cinza-champanhe: #D6CCC8;
+  --grafite-suave: #3D3533;
+  --marrom-caramelo: #6B4F4A;
+  --dourado: #C9A96E;
+  --dourado-claro: #E8D5A3;
+  --vidro: rgba(255,255,255,0.55);
+  --sombra-suave: rgba(201,148,142,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  background-color: var(--off-white);
+  color: var(--grafite-suave);
+  font-family: 'Lora', serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+.cursor {
+  width: 16px; height: 16px;
+  background: var(--rosa-escuro);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+  transform: translate(-50%, -50%);
+}
+.cursor.hover { width: 40px; height: 40px; background: transparent; border: 1.5px solid var(--dourado); }
+@media (hover: none), (pointer: coarse) {
+  body { cursor: auto; }
+  .cursor { display: none; }
+}
+
+/* READING PROGRESS */
+.progress-bar {
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  height: 2px; width: 0%;
+  background: linear-gradient(to right, var(--rosa-escuro), var(--dourado));
+  transition: width 0.1s linear;
+}
+
+/* HEADER */
+header {
+  position: fixed; top: 2px; left: 0; right: 0; z-index: 1000;
+  padding: 24px 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: fadeDown 0.6s ease forwards;
+}
+header.scrolled {
+  background: rgba(250,248,246,0.92); backdrop-filter: blur(20px);
+  padding: 14px 64px; border-bottom: 1px solid rgba(201,169,110,0.2);
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.logo { display: flex; flex-direction: column; text-decoration: none; }
+.logo-name {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400;
+  letter-spacing: 0.02em; color: var(--dourado); line-height: 1.1;
+}
+.logo-title {
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 200;
+  letter-spacing: 0.22em; color: var(--off-white); text-transform: uppercase; margin-top: 2px;
+}
+nav { display: flex; gap: 40px; align-items: center; }
+nav a {
+  font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 300;
+  letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+  color: var(--off-white); position: relative; padding-bottom: 4px;
+}
+nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--dourado); transition: width 0.3s ease; }
+nav a:hover::after { width: 100%; }
+nav a.active { color: var(--dourado); }
+nav a.active::after { width: 100%; }
+.btn-agendar {
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 300;
+  letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
+  color: var(--dourado); border: 1px solid var(--dourado); padding: 12px 28px;
+  transition: all 0.35s ease;
+}
+.btn-agendar:hover { background: var(--dourado); color: var(--off-white); transform: scale(1.02); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; background: none; border: none; }
+.hamburger span { display: block; width: 24px; height: 1px; background: var(--grafite-suave); transition: all 0.35s ease; }
+.mobile-menu {
+  display: none; position: fixed; inset: 0;
+  background: rgba(61,53,51,0.96); z-index: 999;
+  flex-direction: column; align-items: center; justify-content: center; gap: 40px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300;
+  color: var(--off-white); text-decoration: none; opacity: 0;
+  animation: fadeUp 0.5s ease forwards;
+}
+.mobile-menu a:nth-child(1) { animation-delay: 0.1s; }
+.mobile-menu a:nth-child(2) { animation-delay: 0.2s; }
+.mobile-menu a:nth-child(3) { animation-delay: 0.3s; }
+.mobile-menu a:nth-child(4) { animation-delay: 0.4s; }
+.mobile-menu a:nth-child(5) { animation-delay: 0.5s; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ARTICLE HERO */
+.article-hero {
+  min-height: 90vh;
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end;
+  padding: 0 64px 80px;
+}
+.article-hero-bg {
+  position: absolute; inset: 0;
+  background: url('laser.png') center/cover no-repeat;
+  animation: heroZoom 14s ease-in-out infinite alternate;
+  filter: brightness(0.48) saturate(0.72);
+}
+@keyframes heroZoom {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.07) translateY(-1%); }
+}
+.article-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(61,53,51,0.88) 0%, rgba(61,53,51,0.2) 60%, transparent 100%);
+}
+.article-hero-content {
+  position: relative; z-index: 2; max-width: 840px;
+  opacity: 0; animation: heroFadeIn 1.1s ease 0.3s forwards;
+}
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.article-breadcrumb {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
+}
+.article-breadcrumb a {
+  font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 300;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(250,248,246,0.5); text-decoration: none;
+  transition: color 0.3s ease;
+}
+.article-breadcrumb a:hover { color: var(--dourado); }
+.article-breadcrumb span { color: rgba(250,248,246,0.25); font-size: 9px; }
+.article-cat {
+  display: inline-block; margin-bottom: 24px;
+  font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 300;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  background: var(--dourado); color: var(--off-white); padding: 6px 16px;
+}
+.article-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4.5vw, 68px); font-weight: 300;
+  line-height: 1.08; color: var(--off-white); letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+.article-hero h1 em { font-style: italic; color: var(--rosa-principal); }
+.article-hero-meta {
+  display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+}
+.article-hero-meta span {
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 200;
+  letter-spacing: 0.1em; color: rgba(250,248,246,0.5);
+}
+.article-hero-meta .sep { color: rgba(250,248,246,0.2); }
+.article-hero-meta .highlight { color: rgba(250,248,246,0.75); }
+/* SHARE FIXED */
+.share-sidebar {
+  position: fixed; left: 24px; top: 50%; transform: translateY(-50%);
+  z-index: 50; display: flex; flex-direction: column; gap: 12px;
+  opacity: 0; transition: opacity 0.5s ease 1.5s;
+}
+.share-sidebar.visible { opacity: 1; }
+.share-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(250,248,246,0.85); border: 1px solid var(--cinza-champanhe);
+  cursor: pointer; transition: all 0.3s ease; text-decoration: none;
+  color: var(--marrom-caramelo); backdrop-filter: blur(8px);
+}
+.share-btn:hover { background: var(--dourado); border-color: var(--dourado); color: var(--off-white); transform: scale(1.1); }
+.share-btn svg { width: 14px; height: 14px; }
+
+/* ARTICLE LAYOUT */
+.article-layout {
+  max-width: 1200px; margin: 0 auto; padding: 80px 64px 0;
+  display: grid; grid-template-columns: 1fr 280px; gap: 80px;
+}
+
+/* ARTICLE BODY */
+.article-body {}
+.article-intro {
+  font-family: 'Lora', serif; font-size: 20px; font-style: italic;
+  font-weight: 400; line-height: 1.75; color: var(--marrom-caramelo);
+  border-left: 3px solid var(--dourado); padding: 0 0 0 28px;
+  margin-bottom: 56px;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.article-intro.visible { opacity: 1; transform: translateY(0); }
+
+.article-section {
+  margin-bottom: 56px;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.article-section.visible { opacity: 1; transform: translateY(0); }
+
+.article-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 2.2vw, 36px); font-weight: 400;
+  color: var(--grafite-suave); margin-bottom: 24px; line-height: 1.2;
+}
+.article-section h2 em { font-style: italic; color: var(--rosa-escuro); }
+.article-section h3 {
+  font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 300;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--dourado);
+  margin: 32px 0 16px;
+}
+.article-section p {
+  font-family: 'Lora', serif; font-size: 17px; line-height: 1.85;
+  color: var(--marrom-caramelo); margin-bottom: 20px;
+}
+.article-section strong { font-weight: 500; color: var(--grafite-suave); }
+
+.article-quote {
+  margin: 48px 0;
+  padding: 36px 40px;
+  background: var(--rosa-claro);
+  border-left: 3px solid var(--rosa-escuro);
+  position: relative;
+}
+.article-quote::before {
+  content: '"';
+  position: absolute; top: -20px; left: 32px;
+  font-family: 'Cormorant Garamond', serif; font-size: 100px;
+  color: var(--rosa-escuro); opacity: 0.18; line-height: 1;
+  pointer-events: none;
+}
+.article-quote p {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic;
+  font-weight: 400; color: var(--grafite-suave); line-height: 1.6; margin-bottom: 0;
+}
+.article-quote cite {
+  display: block; margin-top: 16px;
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 200;
+  letter-spacing: 0.12em; color: var(--cinza-champanhe); font-style: normal;
+}
+
+.article-highlight-box {
+  background: var(--grafite-suave); color: var(--off-white);
+  padding: 40px 48px; margin: 48px 0;
+  position: relative; overflow: hidden;
+}
+.article-highlight-box::after {
+  content: ''; position: absolute; right: -40px; top: -40px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: rgba(201,169,110,0.08); pointer-events: none;
+}
+.article-highlight-box h3 {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400;
+  color: var(--dourado); margin-bottom: 20px; font-style: normal; letter-spacing: 0;
+  text-transform: none;
+}
+.article-highlight-box ul {
+  list-style: none; display: flex; flex-direction: column; gap: 12px;
+}
+.article-highlight-box li {
+  font-family: 'Lora', serif; font-size: 15px; color: rgba(250,248,246,0.8);
+  line-height: 1.6; padding-left: 20px; position: relative;
+}
+.article-highlight-box li::before {
+  content: '◇'; position: absolute; left: 0;
+  color: var(--dourado); font-size: 10px; top: 4px;
+}
+
+.article-image-full {
+  width: 100%; aspect-ratio: 16/9; object-fit: cover;
+  filter: saturate(0.82) brightness(1.02);
+  margin: 48px 0; display: block;
+}
+.article-image-caption {
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 200;
+  letter-spacing: 0.1em; color: var(--cinza-champanhe);
+  text-align: center; margin-top: -40px; margin-bottom: 48px;
+  padding-top: 12px; border-top: 1px solid rgba(214,204,200,0.3);
+}
+
+.divider {
+  text-align: center; margin: 48px 0;
+  color: var(--rosa-principal); letter-spacing: 12px; font-size: 10px;
+}
+
+/* AUTHOR BIO */
+.author-bio {
+  margin-top: 72px; padding: 40px;
+  background: var(--nude);
+  border: 1px solid rgba(214,204,200,0.4);
+  display: flex; gap: 28px; align-items: flex-start;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.author-bio.visible { opacity: 1; transform: translateY(0); }
+.author-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--rosa-principal); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 28px;
+  color: var(--off-white); font-style: italic;
+  border: 2px solid rgba(201,169,110,0.3);
+}
+.author-bio-info {}
+.author-bio-name {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400;
+  color: var(--grafite-suave); margin-bottom: 4px;
+}
+.author-bio-title {
+  font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 200;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--dourado);
+  margin-bottom: 14px;
+}
+.author-bio-text {
+  font-family: 'Lora', serif; font-size: 14px; line-height: 1.75;
+  color: var(--marrom-caramelo);
+}
+
+/* SHARE ARTICLE */
+.share-article {
+  margin-top: 64px; padding: 40px 0;
+  border-top: 1px solid rgba(214,204,200,0.4);
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.share-label {
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 300;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--cinza-champanhe);
+}
+.share-actions { display: flex; gap: 12px; }
+.share-action {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 300;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--marrom-caramelo); border: 1px solid var(--cinza-champanhe);
+  padding: 10px 20px; cursor: pointer; background: none; text-decoration: none;
+  transition: all 0.3s ease;
+}
+.share-action:hover { border-color: var(--dourado); color: var(--dourado); }
+
+/* SIDEBAR */
+.article-sidebar {}
+.sidebar-sticky { position: sticky; top: 100px; }
+.sidebar-toc {
+  background: rgba(255,255,255,0.6); backdrop-filter: blur(12px);
+  border: 1px solid rgba(214,204,200,0.4); padding: 32px;
+  margin-bottom: 32px;
+}
+.sidebar-toc h4 {
+  font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 300;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--dourado);
+  margin-bottom: 20px;
+}
+.toc-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.toc-list li a {
+  font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 200;
+  letter-spacing: 0.06em; color: var(--marrom-caramelo); text-decoration: none;
+  transition: color 0.3s ease; line-height: 1.5; display: block;
+  padding: 4px 0; border-left: 1px solid rgba(214,204,200,0.4);
+  padding-left: 12px;
+}
+.toc-list li a:hover { color: var(--dourado); border-left-color: var(--dourado); }
+.toc-list li a.active { color: var(--dourado); border-left-color: var(--dourado); font-weight: 300; }
+
+.sidebar-cta {
+  background: var(--rosa-claro); padding: 32px;
+  border: 1px solid rgba(201,148,142,0.2);
+  text-align: center;
+}
+.sidebar-cta p {
+  font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic;
+  font-weight: 300; color: var(--grafite-suave); line-height: 1.5; margin-bottom: 20px;
+}
+.sidebar-cta a {
+  display: block; font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 300;
+  letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
+  color: var(--off-white); background: var(--dourado);
+  padding: 14px; transition: all 0.3s ease;
+}
+.sidebar-cta a:hover { background: var(--marrom-caramelo); }
+
+/* BACK TO BLOG */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 300;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--marrom-caramelo); text-decoration: none;
+  transition: gap 0.3s ease, color 0.3s ease;
+  margin: 0 64px; padding-top: 40px; display: inline-flex;
+}
+.back-btn svg { transition: transform 0.3s ease; }
+.back-btn:hover { color: var(--dourado); gap: 16px; }
+.back-btn:hover svg { transform: translateX(-4px); }
+
+/* RELATED POSTS */
+.related-section {
+  padding: 80px 64px 100px;
+  border-top: 1px solid rgba(214,204,200,0.4); margin-top: 80px;
+}
+.related-label {
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 300;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--dourado);
+  display: flex; align-items: center; gap: 16px; margin-bottom: 48px;
+}
+.related-label::before { content: ''; display: block; width: 40px; height: 1px; background: var(--dourado); }
+.related-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+}
+.related-card {
+  display: flex; flex-direction: column; cursor: pointer;
+  border: 1px solid rgba(214,204,200,0.3); overflow: hidden;
+  background: rgba(255,255,255,0.6); backdrop-filter: blur(8px);
+  transition: all 0.4s ease; text-decoration: none;
+}
+.related-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(61,53,51,0.08); border-color: rgba(201,169,110,0.3); }
+.related-img { aspect-ratio: 16/10; overflow: hidden; }
+.related-img img {
+  width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8);
+  transition: transform 0.6s ease;
+}
+.related-card:hover .related-img img { transform: scale(1.06); }
+.related-info { padding: 24px; }
+.related-cat {
+  font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 200;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--rosa-escuro);
+  margin-bottom: 8px;
+}
+.related-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400;
+  color: var(--grafite-suave); line-height: 1.25;
+  transition: color 0.3s ease;
+}
+.related-card:hover .related-title { color: var(--rosa-escuro); }
+
+/* NEWSLETTER MINI */
+.newsletter-mini {
+  background: var(--grafite-suave); padding: 80px 64px;
+  display: flex; gap: 80px; align-items: center;
+}
+.newsletter-mini-text { flex: 1; }
+.newsletter-mini-text h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 2.5vw, 42px); font-weight: 300;
+  color: var(--off-white); line-height: 1.2; margin-bottom: 12px;
+}
+.newsletter-mini-text h3 em { font-style: italic; color: var(--rosa-principal); }
+.newsletter-mini-text p {
+  font-family: 'Lora', serif; font-size: 15px; color: rgba(214,204,200,0.65); line-height: 1.7;
+}
+.newsletter-mini-form { flex: 0 0 360px; }
+.newsletter-mini-form input {
+  display: block; width: 100%; padding: 14px 18px; margin-bottom: 12px;
+  font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 300; letter-spacing: 0.1em;
+  color: var(--off-white); background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12); outline: none;
+  transition: border-color 0.3s ease;
+}
+.newsletter-mini-form input:focus { border-color: var(--dourado); }
+.newsletter-mini-form input::placeholder { color: rgba(214,204,200,0.3); }
+.newsletter-mini-form button {
+  display: block; width: 100%; padding: 14px;
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 300;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  background: var(--dourado); color: var(--off-white);
+  border: 1px solid var(--dourado); cursor: pointer; transition: all 0.3s ease;
+}
+.newsletter-mini-form button:hover { background: transparent; color: var(--dourado); }
+
+/* FOOTER */
+footer {
+  background: var(--grafite-suave); padding: 80px 64px 40px; position: relative; overflow: hidden;
+}
+.footer-deco { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(to right, transparent, var(--dourado), transparent); }
+.footer-logo { margin-bottom: 56px; }
+.footer-logo-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--off-white); margin-bottom: 4px; }
+.footer-logo-sub { font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 200; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dourado); }
+.footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.footer-col h4 { font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dourado); margin-bottom: 24px; }
+.footer-col a, .footer-col p { display: block; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 200; letter-spacing: 0.06em; color: var(--cinza-champanhe); text-decoration: none; line-height: 1; margin-bottom: 12px; transition: color 0.25s ease; }
+.footer-col a:hover { color: var(--off-white); }
+.footer-social { display: flex; gap: 16px; }
+.footer-social a { color: var(--cinza-champanhe); margin-bottom: 0; }
+.footer-social a:hover { color: var(--dourado); }
+.footer-bottom { margin-top: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-copy { font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 200; letter-spacing: 0.1em; color: rgba(214,204,200,0.35); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 200; letter-spacing: 0.1em; color: rgba(214,204,200,0.3); text-decoration: none; transition: color 0.25s ease; }
+.footer-links a:hover { color: var(--cinza-champanhe); }
+
+/* WHATSAPP FAB */
+.whatsapp-fab { position: fixed; bottom: 32px; right: 32px; z-index: 500; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(37,211,102,0.35); transition: all 0.3s ease; text-decoration: none; }
+.whatsapp-fab:hover { transform: scale(1.1); }
+.wa-tooltip { position: absolute; right: 68px; white-space: nowrap; font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 300; letter-spacing: 0.08em; background: var(--grafite-suave); color: var(--off-white); padding: 8px 14px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.whatsapp-fab:hover .wa-tooltip { opacity: 1; }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .article-layout { grid-template-columns: 1fr; padding: 60px 32px 0; gap: 0; }
+  .article-sidebar { display: none; }
+  .share-sidebar { display: none; }
+  .back-btn { margin: 0 32px; padding-top: 32px !important; }
+  .related-section { padding: 60px 32px 80px; }
+  .newsletter-mini { padding: 60px 32px; flex-direction: column; gap: 40px; }
+  .newsletter-mini-form { flex: none; width: 100%; max-width: 480px; }
+  footer { padding: 60px 32px 32px; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+}
+
+@media (max-width: 1024px) {
+  header { padding: 20px 32px; }
+  header.scrolled { padding: 14px 32px; }
+  nav { display: none; }
+  .hamburger { display: flex; }
+  .article-hero { padding: 0 32px 60px; min-height: 75vh; }
+  .related-grid { grid-template-columns: 1fr 1fr; }
+  .article-highlight-box { padding: 32px 36px; }
+}
+
+@media (max-width: 768px) {
+  .article-hero { padding: 0 24px 48px; min-height: 65vh; }
+  .article-hero h1 { font-size: clamp(28px, 7vw, 42px); }
+  .article-layout { padding: 48px 24px 0; }
+  .back-btn { margin: 0 24px; padding-top: 28px !important; }
+  .article-intro { font-size: 17px; padding-left: 20px; }
+  .article-section p { font-size: 15px; }
+  .article-quote { padding: 28px 28px; }
+  .article-quote p { font-size: 19px; }
+  .article-highlight-box { padding: 28px 24px; }
+  .author-bio { flex-direction: column; gap: 20px; padding: 28px 24px; }
+  .share-article { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .share-actions { flex-wrap: wrap; gap: 8px; }
+  .share-action { padding: 9px 14px; font-size: 9px; }
+  .related-section { padding: 48px 24px 64px; margin-top: 48px; }
+  .related-grid { grid-template-columns: 1fr; gap: 20px; }
+  .newsletter-mini { padding: 48px 24px; gap: 32px; }
+  .newsletter-mini-text h3 { font-size: 26px; }
+  footer { padding: 48px 24px 28px; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .article-image-caption { margin-top: -24px; }
+}
+
+@media (max-width: 640px) {
+  header { padding: 16px 20px; }
+  .article-hero h1 { font-size: clamp(26px, 8vw, 36px); }
+  .article-hero { padding: 0 20px 40px; }
+  .article-breadcrumb { flex-wrap: wrap; gap: 6px; }
+  .article-layout { padding: 40px 20px 0; }
+  .back-btn { margin: 0 20px; }
+  .article-intro { font-size: 16px; }
+  .article-section h2 { font-size: clamp(22px, 5vw, 30px); }
+  .related-section { padding: 40px 20px 48px; }
+  .related-grid { grid-template-columns: 1fr; }
+  .newsletter-mini { padding: 40px 20px; }
+  .newsletter-mini-form { max-width: 100%; }
+  footer { padding: 40px 20px 24px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 20px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .footer-links { gap: 16px; }
+  .whatsapp-fab { bottom: 20px; right: 20px; width: 48px; height: 48px; }
+  .wa-tooltip { display: none; }
+  .article-highlight-box { padding: 24px 20px; }
+  .article-quote { padding: 24px 20px; margin: 32px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobile()">Início</a>
+  <a href="index.html#sobre" onclick="closeMobile()">Sobre</a>
+  <a href="index.html#especialidades" onclick="closeMobile()">Especialidades</a>
+  <a href="blog.html" onclick="closeMobile()">Blog</a>
+  <a href="index.html#contato" onclick="closeMobile()">Contato</a>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="index.html" class="logo">
+    <span class="logo-name">Dra. Trícia Tabuse</span>
+    <span class="logo-title">Ginecologia · Obstetrícia · Medicina Fetal</span>
+  </a>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="index.html#sobre">Sobre</a>
+    <a href="index.html#especialidades">Especialidades</a>
+    <a href="blog.html" class="active">Blog</a>
+    <a href="index.html#contato">Contato</a>
+    <a href="https://api.whatsapp.com/send/?phone=5511996379468&text=Vim+pelo+site&type=phone_number&app_absent=0&utm_source=ig" class="btn-agendar">Agendar Consulta</a>
+  </nav>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- SHARE SIDEBAR -->
+<div class="share-sidebar" id="shareSidebar">
+  <a class="share-btn" href="#" title="Compartilhar no Instagram" onclick="return false;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+  </a>
+  <a class="share-btn" href="#" title="Compartilhar no Facebook" onclick="return false;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+  </a>
+  <a class="share-btn" href="#" title="Compartilhar no WhatsApp" onclick="return false;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <a class="share-btn" href="#" title="Copiar link" onclick="copyLink(event);">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+  </a>
+</div>
+
+<!-- ARTICLE HERO -->
+<section class="article-hero" id="articleHero">
+  <div class="article-hero-bg"></div>
+  <div class="article-hero-overlay"></div>
+  <div class="article-hero-content">
+    <div class="article-breadcrumb">
+      <a href="index.html">Início</a>
+      <span>›</span>
+      <a href="blog.html">Blog</a>
+      <span>›</span>
+      <a href="#">Procedimentos</a>
+    </div>
+    <span class="article-cat">Procedimentos · Saúde</span>
+    <h1>Tudo que você precisa saber sobre o <em>laser ginecológico</em></h1>
+    <div class="article-hero-meta">
+      <span class="highlight">Dra. Trícia Tabuse</span>
+      <span class="sep">·</span>
+      <span>12 de maio de 2026</span>
+      <span class="sep">·</span>
+      <span>8 min de leitura</span>
+    </div>
+  </div>
+</section>
+
+<!-- BACK BUTTON -->
+<a href="blog.html" class="back-btn" style="padding: 40px 64px 0; display:inline-flex;">
+  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+  Voltar ao Blog
+</a>
+
+<!-- ARTICLE LAYOUT -->
+<div class="article-layout">
+
+  <!-- ARTICLE BODY -->
+  <article class="article-body">
+
+    <p class="article-intro" id="intro">
+      O laser ginecológico representa uma das inovações mais transformadoras da medicina feminina contemporânea. Com tecnologia segura, minimamente invasiva e resultados clinicamente comprovados, tem mudado a forma como tratamos e cuidamos do corpo feminino em todas as fases da vida.
+    </p>
+
+    <!-- SECTION 1 -->
+    <div class="article-section" id="sec1">
+      <h2 id="oque">O que é o <em>laser ginecológico</em>?</h2>
+      <p>O laser ginecológico é uma tecnologia de tratamento a laser que utiliza energia luminosa focada para estimular a regeneração dos tecidos da região íntima feminina. O procedimento atua de forma precisa e controlada, promovendo a produção de colágeno, a reorganização das fibras elásticas e a revitalização das mucosas vaginais.</p>
+      <p>Existem diferentes tipos de laser utilizados em ginecologia, sendo os mais comuns o <strong>laser de CO₂ fracionado</strong> e o <strong>laser de érbio (Er:YAG)</strong>. Cada um possui características técnicas específicas que o tornam mais indicado para determinadas situações clínicas.</p>
+
+      <div class="article-quote">
+        <p>A tecnologia laser trouxe à ginecologia o que a medicina estética há anos oferece à dermatologia: tratamentos eficazes, seguros e com recuperação mínima.</p>
+        <cite>— Dra. Trícia Tabuse, CRM/SP 123456</cite>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="article-section" id="sec2">
+      <h2 id="indicacoes">Para quem é <em>indicado</em>?</h2>
+      <p>O laser ginecológico tem uma ampla gama de indicações, beneficiando mulheres em diferentes fases da vida. Não se trata apenas de um procedimento estético — suas indicações clínicas são robustas e amparadas por evidências científicas.</p>
+
+      <h3>Principais indicações clínicas</h3>
+      <p>O procedimento é especialmente indicado para mulheres que vivenciam <strong>atrofia vaginal</strong>, condição comum na menopausa e pós-menopausa, caracterizada por ressecamento, ardência, desconforto sexual e infecções recorrentes. O laser revitaliza a mucosa vaginal de forma eficaz e duradoura.</p>
+      <p>Outra indicação frequente é a <strong>incontinência urinária de esforço</strong> — aquela que ocorre ao tossir, espirrar ou praticar exercícios físicos. O laser fortalece as estruturas de suporte da uretra e da bexiga, reduzindo significativamente os episódios de perda urinária.</p>
+
+      <div class="article-highlight-box">
+        <h3>Condições tratadas com laser ginecológico</h3>
+        <ul>
+          <li>Atrofia vaginal e síndrome geniturinária da menopausa</li>
+          <li>Incontinência urinária de esforço leve a moderada</li>
+          <li>Ressecamento, ardência e desconforto vaginal</li>
+          <li>Disfunções sexuais relacionadas à qualidade da mucosa</li>
+          <li>Laxidade vaginal pós-parto</li>
+          <li>Líquen escleroso vulvar (casos selecionados)</li>
+          <li>Cicatrizes de episiotomia e desconforto vulvar</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- IMAGE -->
+    <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=900&q=80" alt="Consultório moderno de ginecologia" class="article-image-full" loading="lazy">
+    <p class="article-image-caption">Ambiente clínico de alta tecnologia para procedimentos a laser ginecológico</p>
+
+    <!-- SECTION 3 -->
+    <div class="article-section" id="sec3">
+      <h2 id="como">Como funciona o <em>procedimento</em>?</h2>
+      <p>O procedimento é realizado em consultório, com duração de aproximadamente 20 a 30 minutos por sessão. Não requer anestesia geral — em geral, aplica-se apenas um anestésico tópico local para garantir o conforto da paciente.</p>
+      <p>O laser é aplicado por meio de um handpiece (aplicador) específico, que é introduzido no canal vaginal ou utilizado na região vulvar, conforme a indicação. O dispositivo emite pulsos controlados de energia luminosa que penetram nas camadas superficiais e intermediárias do tecido, promovendo uma <strong>resposta biológica de regeneração</strong>.</p>
+
+      <h3>O que acontece no tecido durante o tratamento</h3>
+      <p>A energia do laser causa microlesões controladas no tecido — imperceptíveis para a paciente — que desencadeiam a síntese de <strong>novo colágeno e elastina</strong>. Ao longo das semanas seguintes ao procedimento, o tecido se reorganiza, tornando-se mais espesso, mais hidratado e mais elástico.</p>
+      <p>O efeito térmico também promove a contração imediata das fibras colágenas existentes, gerando um resultado de melhora perceptível já nas primeiras semanas após a primeira sessão.</p>
+    </div>
+
+    <div class="divider">· · ·</div>
+
+    <!-- SECTION 4 -->
+    <div class="article-section" id="sec4">
+      <h2 id="resultados">Resultados e <em>expectativas</em></h2>
+      <p>Os resultados do laser ginecológico surgem de forma gradual e progressiva. A maioria das pacientes relata melhoras perceptíveis já após a primeira sessão, com resultados mais expressivos ao longo do protocolo completo.</p>
+      <p>Em geral, o protocolo padrão consiste em <strong>3 sessões</strong>, espaçadas de 4 a 6 semanas entre si. Após o tratamento inicial, pode-se optar por sessões de manutenção anuais para preservar os resultados.</p>
+
+      <div class="article-quote">
+        <p>Minhas pacientes frequentemente relatam que o laser ginecológico mudou a qualidade de vida delas — não apenas a saúde íntima, mas a autoestima, o bem-estar e a vida conjugal.</p>
+        <cite>— Dra. Trícia Tabuse</cite>
+      </div>
+
+      <h3>Resultados esperados</h3>
+      <p>Para atrofia vaginal, as pacientes relatam melhora significativa do ressecamento, da ardência e do desconforto nas relações sexuais. Para incontinência urinária leve a moderada, estudos mostram redução de 50 a 80% nos episódios de perda urinária após o protocolo completo.</p>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="article-section" id="sec5">
+      <h2 id="seguranca">Segurança e <em>recuperação</em></h2>
+      <p>O laser ginecológico é um procedimento de alta segurança, com décadas de estudos científicos e aprovação por agências regulatórias internacionais. Quando realizado por um profissional qualificado, os riscos são mínimos e os efeitos adversos, transitórios.</p>
+      <p>Após o procedimento, é normal um <strong>leve desconforto local, sensação de calor e discreta secreção</strong> por 2 a 3 dias. Recomenda-se abstinência sexual por 5 a 7 dias e evitar atividades físicas de alto impacto no mesmo período.</p>
+      <p>A recuperação é rápida e discreta — a maioria das pacientes retorna às atividades habituais no mesmo dia do procedimento.</p>
+    </div>
+
+    <!-- AUTHOR BIO -->
+    <div class="author-bio" id="authorBio">
+      <div class="author-avatar">T</div>
+      <div class="author-bio-info">
+        <div class="author-bio-name">Dra. Trícia Tabuse</div>
+        <div class="author-bio-title">Ginecologista · Obstetra · Medicina Fetal · CRM/SP 123456</div>
+        <p class="author-bio-text">Especialista em ginecologia, obstetrícia e medicina fetal com mais de 15 anos de experiência. Formada pela Universidade de São Paulo, com fellowship em medicina fetal e formação em laser ginecológico na Europa. Atua com foco em atendimento humanizado, tecnologia de ponta e cuidado integral da mulher.</p>
+      </div>
+    </div>
+
+    <!-- SHARE -->
+    <div class="share-article">
+      <span class="share-label">Compartilhar artigo</span>
+      <div class="share-actions">
+        <a class="share-action" href="#" onclick="return false;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+          Instagram
+        </a>
+        <a class="share-action" href="#" onclick="return false;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          Facebook
+        </a>
+        <a class="share-action" href="#" onclick="copyLink(event);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+          Copiar link
+        </a>
+      </div>
+    </div>
+
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="article-sidebar">
+    <div class="sidebar-sticky">
+      <div class="sidebar-toc">
+        <h4>Neste artigo</h4>
+        <ul class="toc-list">
+          <li><a href="#oque" class="toc-link">O que é o laser ginecológico?</a></li>
+          <li><a href="#indicacoes" class="toc-link">Para quem é indicado?</a></li>
+          <li><a href="#como" class="toc-link">Como funciona o procedimento?</a></li>
+          <li><a href="#resultados" class="toc-link">Resultados e expectativas</a></li>
+          <li><a href="#seguranca" class="toc-link">Segurança e recuperação</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-cta">
+        <p>Gostaria de saber se o laser ginecológico é indicado para você?</p>
+        <a href="https://api.whatsapp.com/send/?phone=5511996379468&text=Vim+pelo+site&type=phone_number&app_absent=0&utm_source=ig">Agendar consulta →</a>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- RELATED POSTS -->
+<section class="related-section">
+  <div class="related-label">Leia também</div>
+  <div class="related-grid">
+    <a href="artigo.html" class="related-card">
+      <div class="related-img">
+        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500&q=80" alt="Saúde Íntima" loading="lazy">
+      </div>
+      <div class="related-info">
+        <div class="related-cat">Bem-estar</div>
+        <div class="related-title">Cuidados com a saúde íntima feminina — a rotina essencial</div>
+      </div>
+    </a>
+    <a href="artigo.html" class="related-card">
+      <div class="related-img">
+        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=500&q=80" alt="Estética Íntima" loading="lazy">
+      </div>
+      <div class="related-info">
+        <div class="related-cat">Estética</div>
+        <div class="related-title">Estética íntima: procedimentos modernos e autoestima feminina</div>
+      </div>
+    </a>
+    <a href="artigo.html" class="related-card">
+      <div class="related-img">
+        <img src="https://images.unsplash.com/photo-1505682634904-d7c8d95cdc50?w=500&q=80" alt="Menopausa" loading="lazy">
+      </div>
+      <div class="related-info">
+        <div class="related-cat">Procedimentos</div>
+        <div class="related-title">Menopausa e terapia hormonal: qualidade de vida em foco</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-mini">
+  <div class="newsletter-mini-text">
+    <h3>Conteúdo de qualidade<br>toda <em>semana</em></h3>
+    <p>Artigos sobre saúde feminina, novidades em procedimentos e bem-estar. Sem spam, com propósito.</p>
+  </div>
+  <div class="newsletter-mini-form">
+    <input type="email" placeholder="Seu melhor e-mail">
+    <button onclick="subscribeNewsletter(this)">Receber conteúdo</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-deco"></div>
+  <div class="footer-logo">
+    <div class="footer-logo-name">Dra. Trícia Tabuse</div>
+    <div class="footer-logo-sub">Ginecologia · Obstetrícia · Medicina Fetal</div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <a href="index.html#sobre">Sobre a Dra. Trícia</a>
+      <a href="index.html#especialidades">Especialidades</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#contato">Contato</a>
+    </div>
+    <div class="footer-col">
+      <h4>Especialidades</h4>
+      <a href="#">Ginecologia Geral</a>
+      <a href="#">Pré-Natal</a>
+      <a href="#">Parto Humanizado</a>
+      <a href="#">Laser Ginecológico</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <p>Rua Cláudio Soares, 72 · Sala 910</p>
+      <p>São Paulo · SP</p>
+      <p style="margin-top:8px">(11) 99637-9468</p>
+      <a href="https://api.whatsapp.com/send/?phone=5511996379468&text=Vim+pelo+site&type=phone_number&app_absent=0&utm_source=ig">WhatsApp</a>
+    </div>
+    <div class="footer-col">
+      <h4>Redes</h4>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/dra.triciatabuse/" target="_blank" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+      </div>
+      <p style="margin-top: 24px; font-size: 11px; line-height: 1.8; color: rgba(214,204,200,0.5);">CRM/SP · 123456<br>FEBRASGO · CFM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Dra. Trícia Tabuse · Todos os direitos reservados</span>
+    <div class="footer-links">
+      <a href="#">Política de Privacidade</a>
+      <a href="#">LGPD</a>
+    </div>
+  </div>
+</footer>
+<!-- DEVELOPER CREDIT -->
+<style>
+  .hawk-bar {
+    background: linear-gradient(135deg, #C9948E 0%, #E8C5C1 40%, #C9948E 70%, #b8807a 100%);
+    background-size: 300% 300%;
+    padding: 14px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    animation: hawkShift 6s ease infinite;
+    cursor: pointer;
+  }
+  @keyframes hawkShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .hawk-bar::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg);
+    animation: hawkGlint 3.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes hawkGlint {
+    0%   { left: -75%; opacity: 0; }
+    20%  { opacity: 1; }
+    60%  { left: 130%; opacity: 1; }
+    61%  { opacity: 0; }
+    100% { left: 130%; opacity: 0; }
+  }
+  .hawk-bar:hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.08);
+    pointer-events: none;
+  }
+  .hawk-link {
+    font-family: 'Jost', sans-serif;
+    font-size: 10.5px;
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(61,53,51,0.85);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s ease, letter-spacing 0.3s ease;
+  }
+  .hawk-bar:hover .hawk-link {
+    color: rgba(61,53,51,1);
+    letter-spacing: 0.28em;
+  }
+  .hawk-label {
+    font-weight: 300;
+    color: rgba(61,53,51,1);
+  }
+  .hawk-name {
+    font-weight: 600;
+    color: #3D3533;
+  }
+  .hawk-arrow {
+    display: inline-flex;
+    align-items: center;
+    opacity: 0.75;
+    transition: opacity 0.3s ease;
+  }
+  .hawk-bar:hover .hawk-arrow {
+    opacity: 1;
+  }
+  @media (max-width: 600px) {
+    .hawk-bar { padding: 14px 24px; }
+    .hawk-link { letter-spacing: 0.14em; font-size: 9.5px; }
+  }
+</style>
+<div class="hawk-bar">
+  <a href="#" class="hawk-link">
+    <span class="hawk-label">Desenvolvido por</span>
+    <span class="hawk-name">Hawk Technology Consulting</span>
+    <span class="hawk-arrow">
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </span>
+  </a>
+</div>
+
+<!-- WHATSAPP FAB -->
+<a href="https://api.whatsapp.com/send/?phone=5511996379468&text=Vim+pelo+site&type=phone_number&app_absent=0&utm_source=ig" class="whatsapp-fab" target="_blank" aria-label="WhatsApp">
+  <span class="wa-tooltip">Agendar consulta</span>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+
+// HEADER SCROLL
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 60));
+
+// MOBILE MENU
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+// READING PROGRESS
+const progressBar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = pct + '%';
+});
+
+// SHARE SIDEBAR
+const shareSidebar = document.getElementById('shareSidebar');
+setTimeout(() => shareSidebar.classList.add('visible'), 1500);
+
+// COPY LINK
+function copyLink(e) {
+  e.preventDefault();
+  navigator.clipboard.writeText(window.location.href).catch(() => {});
+  const btn = e.currentTarget;
+  const orig = btn.textContent;
+  btn.textContent = '✓ Copiado!';
+  setTimeout(() => btn.textContent = orig, 2000);
+}
+
+// SCROLL ANIMATIONS
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.article-intro, .article-section, .author-bio').forEach(el => observer.observe(el));
+
+// TOC ACTIVE LINKS
+const sections = ['oque', 'indicacoes', 'como', 'resultados', 'seguranca'];
+const tocLinks = document.querySelectorAll('.toc-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < 160) current = id;
+  });
+  tocLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+});
+
+// NEWSLETTER
+function subscribeNewsletter(btn) {
+  btn.textContent = '✓ Inscrito com sucesso!';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Receber conteúdo';
+    btn.disabled = false;
+  }, 4000);
+}
+</script>
+</body>
+</html>
