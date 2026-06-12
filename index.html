@@ -996,20 +996,18 @@
     section { padding: 64px 20px; }
 
     /* Hero mobile */
-    .hero { padding: 0; min-height: 100svh; }
+    .hero { padding: 0; min-height: 100svh; align-items: flex-start; }
     .hero-content {
-      padding: 90px 20px 24px;
+      padding: 90px 20px 60px;
       flex-shrink: 0;
+      max-width: 100%;
     }
     .hero h1 { font-size: clamp(30px, 8vw, 42px); }
     .hero p { font-size: 15px; }
     .hero-ctas { flex-direction: column; gap: 12px; }
     .btn-primary, .btn-secondary { text-align: center; padding: 15px 28px; }
     .hero-image-wrap {
-      flex: 1;
-      min-height: 240px;
-      max-height: 360px;
-      object-position: center 10%;
+      display: none;
     }
 
     /* Sobre */
@@ -1067,7 +1065,7 @@
   /* RESPONSIVE — small mobile (≤400px) */
   @media (max-width: 400px) {
     .hero h1 { font-size: 28px; }
-    .hero-image-wrap { min-height: 200px; max-height: 280px; }
+    .hero-image-wrap { display: none; }
     .counters { grid-template-columns: 1fr; }
     .counter-item { border-bottom: 1px solid rgba(255,255,255,0.07); border-right: none; }
     .counter-item:last-child { border-bottom: none; }
